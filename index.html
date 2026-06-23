@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezequiel Ruch — Generative AI Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0a;
+      --surface:   #111111;
+      --border:    #1e1e1e;
+      --accent:    #e8ff47;
+      --text:      #e2e2e2;
+      --muted:     #555555;
+      --font-head: 'Space Mono', monospace;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-head);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav { display: flex; gap: 32px; }
+
+    nav a {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 120px 48px 96px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      max-width: 560px;
+      font-size: 17px;
+      color: #888;
+      line-height: 1.75;
+      margin-bottom: 48px;
+    }
+
+    .hero-contact {
+      font-family: var(--font-head);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .hero-contact a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .hero-contact a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 48px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+
+    .section-label {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── PROJECT GRID ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+
+    .project-card:hover { border-color: var(--accent); }
+
+    .project-card:hover .card-arrow { color: var(--accent); }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0f0f0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-media img,
+    .card-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media-placeholder {
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-tag {
+      font-family: var(--font-head);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .card-stack {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: var(--font-head);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #161616;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .card-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 40px 24px;
+    }
+
+    .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      animation: modalIn 0.2s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-head);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      z-index: 10;
+    }
+
+    .modal-close:hover { color: var(--accent); border-color: var(--accent); }
+
+    .modal-media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0a0a0a;
+      overflow: hidden;
+    }
+
+    .modal-media img,
+    .modal-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body { padding: 40px; }
+
+    .modal-tag {
+      font-family: var(--font-head);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .modal-text {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.8;
+      margin-bottom: 32px;
+      white-space: pre-line;
+    }
+
+    .modal-stack {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 16px;
+      color: #777;
+      line-height: 1.85;
+    }
+
+    .about-text p + p { margin-top: 20px; }
+
+    .about-details { border-top: 1px solid var(--border); padding-top: 32px; }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-label {
+      font-family: var(--font-head);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--font-head);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .footer-email {
+      font-family: var(--font-head);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-email:hover { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header { padding: 0 24px; }
+      .hero, .section { padding-left: 24px; padding-right: 24px; }
+      .divider { margin: 0 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+      nav { gap: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">Ezequiel<span>.</span>Ruch</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="mailto:ezequielruch@gmail.com">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Generative AI Developer</p>
+  <h1>Building synthetic<br/>media <em>pipelines</em><br/>from scratch.</h1>
+  <p class="hero-bio">
+    I don't just generate images and videos — I build and understand the systems that produce them. Every model, every parameter, every architectural decision is something I've tested, broken, and rebuilt. The destination matters less to me than knowing exactly how to get there.
+  </p>
+  <p class="hero-contact">
+    Available for projects &amp; collaborations —&nbsp;
+    <a href="mailto:ezequielruch@gmail.com">ezequielruch@gmail.com</a>
+  </p>
+</section>
+
+<hr class="divider" />
+
+<!-- WORK -->
+<section class="section" id="work">
+  <p class="section-label">Selected Work</p>
+
+  <div class="project-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card" onclick="openModal('modal-images')">
+      <div class="card-media">
+        <img src="Media/flux_county_fair.png" alt="AI Generated Image" />
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Generative Imagery</p>
+        <h2 class="card-title">AI Image Generation — Photorealistic Synthetic Media</h2>
+        <p class="card-desc">Fully local photorealistic image generation pipeline. No cameras, no talent, no location costs.</p>
+        <div class="card-footer">
+          <div class="card-stack">
+            <span class="tag">ComfyUI</span>
+            <span class="tag">Juggernaut XL</span>
+            <span class="tag">Flux</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card" onclick="openModal('modal-video')">
+      <div class="card-media">
+        <video autoplay muted loop playsinline src="Media/wan_woman_lookuptocamera.mp4"></video>
+      </div>
+      <div class="card-body">
+        <p class="card-tag">AI Video Production</p>
+        <h2 class="card-title">Synthetic Video Pipeline — Wan 2.1</h2>
+        <p class="card-desc">End-to-end AI video generation pipeline producing 5-second photorealistic clips from text prompts alone.</p>
+        <div class="card-footer">
+          <div class="card-stack">
+            <span class="tag">Wan 2.1</span>
+            <span class="tag">ComfyUI</span>
+            <span class="tag">RTX 4070</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card" onclick="openModal('modal-chatbot')">
+      <div class="card-media">
+        <img src="Media/openwebui_screenshot.png" alt="Open WebUI Expert Chatbot" />
+      </div>
+      <div class="card-body">
+        <p class="card-tag">AI Tooling</p>
+        <h2 class="card-title">Local AI Expert Chatbot with RAG Pipeline</h2>
+        <p class="card-desc">Built a fully local RAG-powered expert chatbot running on personal hardware. Zero cloud dependency.</p>
+        <div class="card-footer">
+          <div class="card-stack">
+            <span class="tag">Open WebUI</span>
+            <span class="tag">Ollama</span>
+            <span class="tag">Qwen 2.5 14B</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card" onclick="openModal('modal-lora')">
+      <div class="card-media">
+        <img src="Media/jxl_blonde_portrait.png" alt="LoRA Training Sample" />
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Model Training</p>
+        <h2 class="card-title">Custom LoRA Training — Character Consistency</h2>
+        <p class="card-desc">Trained custom LoRA models for consistent character generation across image and video outputs.</p>
+        <div class="card-footer">
+          <div class="card-stack">
+            <span class="tag">Kohya SS</span>
+            <span class="tag">LoRA</span>
+            <span class="tag">SDXL</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <p class="section-label">About</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm less interested in the destination than I am in understanding exactly how you get there. Give me a finished product and I'll ask how it was made. Give me an answer and I'll want to know how you arrived at it — because that's the only way to know if the answer is actually any good.</p>
+      <p>That philosophy drives everything I build. I started with a simple goal: produce 30-second AI marketing videos for local businesses using a fully synthetic pipeline — no cameras, no talent, no location costs. Along the way I hit hardware limitations, model constraints, and technical walls I didn't expect. Instead of stopping, I adapted.</p>
+      <p>I ran experiments, tested settings methodically, traced problems back to their root cause, and rebuilt the approach around what was actually possible. When I needed to go deeper, I didn't just read documentation — I built a local AI expert chatbot, fed it everything I needed to know, and kept moving.</p>
+      <p>Every limitation becomes a research question. Every failure narrows down what actually works. The project evolves because I do.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span class="detail-label">Role</span>
+        <span class="detail-value">Generative AI Developer</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Stack</span>
+        <span class="detail-value">ComfyUI · Wan 2.1 · Flux · Ollama</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Hardware</span>
+        <span class="detail-value">RTX 4070 · i9 · 32GB RAM</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Focus</span>
+        <span class="detail-value">Synthetic media · RAG pipelines · LoRA training</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Contact</span>
+        <span class="detail-value"><a href="mailto:ezequielruch@gmail.com" style="color:var(--accent);text-decoration:none;">ezequielruch@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Ezequiel Ruch — Generative AI Developer</span>
+  <a class="footer-email" href="mailto:ezequielruch@gmail.com">ezequielruch@gmail.com</a>
+</footer>
+
+<!-- MODALS -->
+
+<!-- Modal: Images -->
+<div class="modal-overlay" id="modal-images">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-images')">✕ Close</button>
+    <div class="modal-media">
+      <img src="Media/flux_county_fair.png" alt="AI Generated - County Fair" />
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:32px;">
+        <img src="Media/flux_sunset_walk.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/flux_pink_dress.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/flux_county_fair.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/jxl_blonde_portrait.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/jxl_beach_smile.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/jxl_white_dress_beach.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/jxl_beach_blonde.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+        <img src="Media/jxl_dark_hair_night.png" style="width:100%;aspect-ratio:1;object-fit:cover;" />
+      </div>
+      <p class="modal-tag">Generative Imagery</p>
+      <h2 class="modal-title">AI Image Generation — Photorealistic Synthetic Media</h2>
+      <p class="modal-text">Generated photorealistic images using a local ComfyUI pipeline running Juggernaut XL and Flux models on an RTX 4070. All generation is fully local with no cloud dependency.
+
+Through extensive prompt engineering and parameter tuning, developed a working methodology for producing commercially viable synthetic imagery. Key findings included identifying optimal CFG values significantly below default recommendations, which produced dramatically more natural and believable results compared to standard settings.
+
+Technical stack:
+· ComfyUI as the generation pipeline
+· Juggernaut XL for fast photorealistic output
+· Flux for highest quality cinematic results
+· RTX 4070 12GB VRAM, fully local inference
+
+The images in this project are entirely AI-generated synthetic media produced without cameras, locations, or talent — demonstrating the commercial potential of fully synthetic content pipelines for marketing and advertising applications.</p>
+      <div class="modal-stack">
+        <span class="tag">ComfyUI</span>
+        <span class="tag">Juggernaut XL</span>
+        <span class="tag">Flux</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">CFG Tuning</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Video -->
+<div class="modal-overlay" id="modal-video">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-video')">✕ Close</button>
+    <div class="modal-media">
+      <video controls autoplay muted loop playsinline src="Media/wan_woman_lookuptocamera.mp4"></video>
+    </div>
+    <div class="modal-body">
+      <p class="modal-tag">AI Video Production</p>
+      <h2 class="modal-title">Synthetic Video Pipeline — Wan 2.1</h2>
+      <p class="modal-text">End-to-end AI video generation pipeline producing 5-second photorealistic clips from text prompts alone. Built and optimized entirely on local hardware with no cloud rendering.
+
+Developed working knowledge of the full Wan 2.1 inference stack inside ComfyUI — including sampler selection, CFG calibration, step count optimization, and VRAM management on a 12GB card. Identified and resolved hardware bottlenecks, tested quantization formats, and established a reproducible prompt-to-video workflow.
+
+Key technical work:
+· Wan 2.1 T2V 1.3B fp8 pipeline running on RTX 4070
+· Optimized CFG, step count, and quantization settings through iterative testing
+· Diagnosed and resolved VRAM constraints without crashing existing toolchain
+· Established baseline settings: 20 steps · CFG 2.5 · fp8_e4m3fn quantization
+
+Long-term target: fully synthetic 30-second marketing spots for local businesses — no cameras, no talent, no location costs.</p>
+      <div class="modal-stack">
+        <span class="tag">Wan 2.1</span>
+        <span class="tag">ComfyUI</span>
+        <span class="tag">RTX 4070</span>
+        <span class="tag">fp8 Quantization</span>
+        <span class="tag">VRAM Optimization</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Chatbot -->
+<div class="modal-overlay" id="modal-chatbot">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-chatbot')">✕ Close</button>
+    <div class="modal-media">
+      <img src="Media/openwebui_screenshot.png" alt="Open WebUI Expert Chatbot" />
+    </div>
+    <div class="modal-body">
+      <p class="modal-tag">AI Tooling</p>
+      <h2 class="modal-title">Local AI Expert Chatbot with RAG Pipeline</h2>
+      <p class="modal-text">Built a fully local AI-powered expert chatbot using Open WebUI as the frontend and Ollama as the inference backend, running on personal hardware with no cloud dependency. The system leverages a Qwen 2.5 14B language model and supports document ingestion via Retrieval Augmented Generation (RAG), allowing domain-specific knowledge to be loaded directly into the model's context.
+
+The initial use case was practical: accelerate learning and troubleshooting within a ComfyUI-based AI video production pipeline. Rather than repeatedly searching documentation across multiple sources, the chatbot was fed official ComfyUI documentation, custom node READMEs, and workflow-specific references — effectively creating a searchable, conversational knowledge base tailored to the production environment.
+
+Technical decisions made during setup:
+· Identified Python version conflict (3.10 vs required 3.11) and resolved with side-by-side installation
+· Configured Open WebUI to run independently of system PATH to preserve existing toolchain integrity
+· Validated full local operation with zero data leaving the machine
+
+The broader application is clear — any tool, system, or workflow can be turned into an expert bot by feeding it the right documentation.</p>
+      <div class="modal-stack">
+        <span class="tag">Open WebUI</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">Qwen 2.5 14B</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Python 3.11</span>
+        <span class="tag">Local LLM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: LoRA -->
+<div class="modal-overlay" id="modal-lora">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-lora')">✕ Close</button>
+    <div class="modal-media">
+      <img src="Media/jxl_blonde_portrait.png" alt="LoRA Training Sample" />
+    </div>
+    <div class="modal-body">
+      <p class="modal-tag">Model Training</p>
+      <h2 class="modal-title">Custom LoRA Training — Character Consistency</h2>
+      <p class="modal-text">Trained custom LoRA models using Kohya SS to achieve consistent character generation across image outputs. Character consistency across multiple generations is one of the core unsolved problems in synthetic media production — a trained LoRA locks a specific face or style so it reproduces reliably across seeds and prompts.
+
+This work directly supports the long-term goal of producing synthetic marketing content featuring recurring AI characters without the need for real talent.</p>
+      <div class="modal-stack">
+        <span class="tag">Kohya SS</span>
+        <span class="tag">LoRA</span>
+        <span class="tag">SDXL</span>
+        <span class="tag">Character Consistency</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
